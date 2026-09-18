@@ -15,7 +15,7 @@ let package = Package(
     dependencies: [
         // Dependencies declare other packages that this package depends on.
         .package(url: "https://github.com/NilCoalescing/publish.git", branch: "upstream"),
-        .package(url: "https://github.com/apple/swift-crypto.git", from: "2.1.0"),
+        .package(url: "https://github.com/apple/swift-crypto.git", from: "4.5.0"),
         .package(url: "https://github.com/eneko/RegEx.git", from: "0.3.0")
     ],
     targets: [
