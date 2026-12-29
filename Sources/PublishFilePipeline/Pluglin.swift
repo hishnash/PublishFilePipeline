@@ -49,9 +49,6 @@ public extension Plugin {
     static var markdownPipeline: Self {
         Plugin(name: "MarkdownPipeline") { context in
             context.markdownParser.addModifier(
-                .pipelineImages
-            )
-            context.markdownParser.addModifier(
                 .pipelineLinks(with: context)
             )
             context.markdownParser.addModifier(
@@ -62,22 +59,6 @@ public extension Plugin {
 }
 
 public extension Modifier {
-    static var pipelineImages: Self {
-        return Modifier(target: .images) { html, markdown in
-            var markdown = markdown.dropFirst("```".count)
-
-            guard !markdown.hasPrefix("no-highlight") else {
-                return html
-            }
-
-            markdown = markdown
-                .drop(while: { !$0.isNewline })
-                .dropFirst()
-                .dropLast("\n```".count)
-
-            return "abc"
-        }
-    }
     
     static func pipelineLinks<Site: Website>(with context: PublishingContext<Site>) -> Self {
         return Modifier(target: .links) { html, markdown in
@@ -115,9 +96,6 @@ public extension Modifier {
     
 }
 
-
-
-
 fileprivate let PATH = Reference<Substring>()
 fileprivate let htmLinkRegex = Regex {
     #"""#
@@ -134,3 +112,4 @@ fileprivate let htmLinkRegex = Regex {
     }
     #"""#
 }
+
