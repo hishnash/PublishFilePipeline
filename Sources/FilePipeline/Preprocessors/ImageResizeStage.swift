@@ -52,7 +52,16 @@ public struct ImageResizeStage: SingleFilePipelineStage {
         }
         
         let scaleFactor = CGFloat(targetWidth) / image.extent.width
-        let scaledImage = image.transformed(by: .init(scaleX: scaleFactor, y: scaleFactor), highQualityDownsample: true)
+        // The scaled height is rarely a whole number. Rendering it as is adds a partly covered row, seen as
+        // a dark or transparent line. Extend the edge pixels, then crop to whole pixels instead.
+        let targetSize = CGSize(
+            width: CGFloat(targetWidth),
+            height: max(1, (image.extent.height * scaleFactor).rounded())
+        )
+        let scaledImage = image
+            .clampedToExtent()
+            .transformed(by: .init(scaleX: scaleFactor, y: scaleFactor), highQualityDownsample: true)
+            .cropped(to: CGRect(origin: .zero, size: targetSize))
         let newName = "\(input.canonical.nameExcludingExtension)-w\(self.targetWidthInPoints)pt@\(scale.rawValue)x.png"
         let file = try PipelineTemporaryStageFile(from: input, emptyNamed: newName)
         let context = CIContext()
@@ -103,6 +112,7 @@ public extension ImageResizeStage {
     }
     
     var tags: [String] {
-        ["ImageResizePreprocessor-\(targetWidthInPoints)@\(scale.rawValue)"]
+        // Part of the cache key: change the suffix when the resized output changes.
+        ["ImageResizePreprocessor-\(targetWidthInPoints)@\(scale.rawValue)-wholePixels"]
     }
 }

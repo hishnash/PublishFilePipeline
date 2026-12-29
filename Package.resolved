@@ -1,5 +1,5 @@
 {
-  "originHash" : "424b6197f6f43c47a0c09b0b49f30d9342b2bef5ccef63b1e3716abceceafd4b",
+  "originHash" : "2b177d7af75020ad1aa169fef4678850c22267044544c1b03883d781b6124e8d",
   "pins" : [
     {
       "identity" : "avif.swift",
@@ -51,8 +51,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/awxkee/jxl-coder-swift.git",
       "state" : {
-        "revision" : "179264567c7dc0dd489859d5572773222358a7f5",
-        "version" : "1.7.3"
+        "revision" : "617f566af9c0529d1c3e557fe667ff9b47b68d90",
+        "version" : "1.9.1"
       }
     },
     {

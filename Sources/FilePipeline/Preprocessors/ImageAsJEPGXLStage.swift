@@ -46,7 +46,7 @@ public struct ImageAsJEPGXLStage: SingleFilePipelineStage {
         let imageData = try JXLCoder.encode(
             image: nsImage,
             colorSpace: nsImage.hasAlphaChannel ? .rgba : .rgb,
-            effort: 9,
+            effort: Self.effort,
             quality: quality,
             decodingSpeed: .medium
         )
@@ -82,8 +82,14 @@ public struct ImageAsJEPGXLStage: SingleFilePipelineStage {
 }
 #endif
 
+extension ImageAsJEPGXLStage {
+    /// Higher efforts are much slower, and with the current encoder give no better size or quality.
+    static let effort = 7
+}
+
 public extension ImageAsJEPGXLStage {
     var tags: [String] {
-        ["asJPEGXL@\(quality)"]
+        // Part of the cache key, so changing the effort re-encodes existing images.
+        ["asJPEGXL@\(quality)-effort\(Self.effort)"]
     }
 }
